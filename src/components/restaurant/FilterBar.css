@@ -1,0 +1,54 @@
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.6rem 0.6rem;
+  margin-bottom: 0.8rem;
+
+  background: rgba(15, 15, 25, 0.45);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+/* Glassy chips */
+.filter-chip {
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.14);
+  color: #f7f4ff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.12s ease;
+}
+
+.filter-chip:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.7),
+    0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Active = neon gradient pill */
+.filter-chip--active {
+  background: linear-gradient(135deg, #ffb47b, #ff7a4a);
+  color: #120a08;
+  border-color: transparent;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.8),
+    0 0 14px rgba(255, 154, 94, 0.95);
+}

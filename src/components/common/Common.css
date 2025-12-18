@@ -1,0 +1,171 @@
+/* Button system - glassy */
+
+.btn {
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.18);
+  color: #fdfbff;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.18s ease,
+    background 0.16s ease;
+}
+
+/* subtle shine */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), transparent 55%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Primary glass button */
+.btn-primary-component {
+  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-primary));
+  color: #120a08;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.75),
+    0 0 16px rgba(226, 90, 36, 0.85);
+}
+
+.btn-primary-component:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-soft));
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(226, 90, 36, 1);
+}
+
+/* Secondary glass button */
+.btn-secondary-component {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--color-primary);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.btn-secondary-component:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.75),
+    0 0 12px rgba(255, 255, 255, 0.7);
+}
+
+/* Input - glass fields */
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.input-field label {
+  font-size: 0.8rem;
+  color: rgba(244, 236, 255, 0.75);
+}
+
+.input-field input {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fdfbff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.input-field input::placeholder {
+  color: rgba(240, 232, 255, 0.6);
+}
+
+.input-field input:focus {
+  border-color: rgba(226, 90, 36, 0.85);
+  outline: none;
+  box-shadow:
+    0 0 0 1px rgba(226, 90, 36, 0.2),
+    0 0 14px rgba(226, 90, 36, 0.7);
+}
+
+/* Badges - pill glass */
+
+.badge {
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+/* Info badge */
+.badge--info {
+  background: rgba(255, 190, 140, 0.14);
+  color: #ffb47b;
+}
+
+/* Success badge */
+.badge--success {
+  background: rgba(75, 181, 67, 0.18);
+  color: #a4ffb1;
+}
+
+/* Error badge */
+.badge--error {
+  background: rgba(215, 38, 56, 0.18);
+  color: #ff9ca8;
+}
+
+/* Loader - keep motion, tweak style */
+
+.loader {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.loader span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  animation: loader-bounce 0.8s infinite alternate;
+}
+
+.loader span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.loader span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes loader-bounce {
+  from {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}

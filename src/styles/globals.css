@@ -1,0 +1,52 @@
+/* Basic reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body + font – gradient mesh behind all glass */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f7f4ff;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(at 10% 0%, rgba(255, 214, 107, 0.45) 0px, transparent 55%),
+    radial-gradient(at 90% 0%, rgba(226, 90, 36, 0.55) 0px, transparent 55%),
+    radial-gradient(at 0% 100%, rgba(122, 91, 255, 0.5) 0px, transparent 55%),
+    linear-gradient(135deg, #05040a, #120b18);
+}
+
+/* App shell – centers the content over bg */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main container as glass panel holder */
+.app-main {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 1.5rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Optional: generic glass card wrapper if you want */
+.glass-section {
+  border-radius: 24px;
+  background: rgba(15, 15, 25, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}

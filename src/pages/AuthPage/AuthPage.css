@@ -1,0 +1,146 @@
+.auth-page {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* optional: center over a gradient/image background for stronger glass effect */
+}
+
+/* Glassy auth card */
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem 2.1rem;
+  border-radius: 24px;
+
+  background: rgba(15, 15, 25, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  color: #f7f4ff;
+  position: relative;
+}
+
+/* subtle glowing border ring */
+.auth-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 160, 120, 0.7));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.auth-card h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.auth-subtitle {
+  font-size: 0.9rem;
+  color: rgba(240, 232, 255, 0.8);
+  margin-bottom: 1.3rem;
+}
+
+/* Form */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.auth-field label {
+  font-size: 0.85rem;
+  color: rgba(240, 232, 255, 0.75);
+}
+
+/* Glass inputs */
+.auth-field input {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+  outline: none;
+
+  background: rgba(255, 255, 255, 0.12);
+  color: #fdfbff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.auth-field input::placeholder {
+  color: rgba(236, 228, 255, 0.6);
+}
+
+.auth-field input:focus {
+  border-color: rgba(226, 90, 36, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(226, 90, 36, 0.5),
+    0 0 14px rgba(226, 90, 36, 0.9);
+}
+
+/* Submit button (reuse your .btn + .btn-primary-component if present) */
+.auth-submit-btn {
+  margin-top: 0.6rem;
+  width: 100%;
+}
+
+/* Footnote */
+
+.auth-toggle-text {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: rgba(238, 232, 255, 0.8);
+}
+
+.auth-link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-left: 0.25rem;
+  color: #ffb47b;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Glassy error alert */
+
+.auth-error {
+  background: rgba(215, 38, 56, 0.16);
+  color: #ffc4ce;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(215, 38, 56, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(215, 38, 56, 0.7);
+}
+
+.auth-form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}

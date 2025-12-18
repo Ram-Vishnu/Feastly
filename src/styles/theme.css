@@ -1,0 +1,72 @@
+/* src/styles/theme.css */
+
+/* Brand colors tuned for glassmorphism */
+:root {
+  /* Primary warm red / red-orange for CTAs & highlights */
+  --color-primary: #b83d0f;
+  --color-primary-soft: #e25a24;
+
+  /* Fresh green for veg, freshness, success */
+  --color-accent-green: #6ca414;
+
+  /* Offer highlight yellow (use sparingly) */
+  --color-accent-yellow: #ffd66b;
+
+  /* Glass-friendly backgrounds */
+  --color-bg: #05040a;           /* deep backdrop for blur */
+  --color-bg-elevated: #120b18;  /* slightly lighter for sections */
+
+  /* Translucent card tint for glass panels */
+  --color-card-glass: rgba(15, 15, 25, 0.55);
+  --color-card-border: rgba(255, 255, 255, 0.22);
+
+  /* Text – high contrast on dark glass */
+  --color-text-main: #f7f4ff;
+  --color-text-muted: #e0d7ffcc;
+
+  /* Borders / dividers (subtle on dark) */
+  --color-border-soft: rgba(255, 255, 255, 0.22);
+
+  /* States */
+  --color-error: #ff6b81;
+  --color-success: #4bb543;
+}
+
+/* Generic glass card helper */
+.card {
+  background: var(--color-card-glass);
+  border-radius: 16px;
+  border: 1px solid var(--color-card-border);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  color: var(--color-text-main);
+}
+
+/* Primary glass CTA button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-primary));
+  color: #120a08;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.85),
+    0 0 16px rgba(226, 90, 36, 0.9);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-soft));
+  transform: translateY(-1px);
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.95),
+    0 0 20px rgba(226, 90, 36, 1);
+}

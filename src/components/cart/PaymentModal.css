@@ -1,0 +1,281 @@
+/* Payment Modal - Glassy */
+
+
+/* Backdrop */
+.payment-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.18), rgba(5, 5, 10, 0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Main glass card */
+.payment-modal {
+  width: 100%;
+  max-width: 480px;
+  margin: 1rem;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: rgba(15, 15, 25, 0.55);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  color: #f7f4ff;
+  position: relative;
+}
+
+/* Subtle glowing border ring */
+.payment-modal::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 160, 120, 0.7));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Header */
+.payment-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.3rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 190, 140, 0.04)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.payment-modal-header h2 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+/* Close button */
+.payment-modal-close {
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #f8f5ff;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s ease,
+    transform 0.12s ease,
+    box-shadow 0.15s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.payment-modal-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Body */
+.payment-modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Amount glass card */
+.payment-amount-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 160, 120, 0.08)
+  );
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.payment-amount-display span {
+  color: rgba(245, 238, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.payment-amount-display strong {
+  font-size: 1.45rem;
+  color: #ffcf9b;
+}
+
+/* Payment methods list */
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Each method glass tile */
+.payment-method-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.payment-method-option:hover {
+  border-color: rgba(255, 190, 140, 0.9);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Radio */
+.payment-method-option input[type="radio"] {
+  margin-top: 0.2rem;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+/* Selected state */
+.payment-method-option input[type="radio"]:checked ~ .payment-method-content {
+  color: #ffe2c2;
+}
+
+.payment-method-option:has(input:checked) {
+  border-color: #ffb47b;
+  background: rgba(255, 190, 140, 0.12);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(255, 190, 140, 0.7);
+}
+
+.payment-method-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.payment-method-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.payment-method-content strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-bottom: 0.25rem;
+}
+
+.payment-method-content p {
+  font-size: 0.8rem;
+  color: rgba(236, 230, 255, 0.75);
+  margin: 0;
+}
+
+/* Footer */
+.payment-modal-footer {
+  display: flex;
+  gap: 0.8rem;
+  padding: 1.2rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 160, 120, 0.05)
+  );
+}
+
+.payment-modal-footer button {
+  flex: 1;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  border: none;
+}
+
+/* Secondary as muted glass */
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f6f2ff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.7),
+    0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+/* Primary (if you have .btn-primary) */
+.btn-primary {
+  background: linear-gradient(135deg, #ffb47b, #ff7a4a);
+  color: #130c08;
+  border: none;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(255, 154, 94, 0.9);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(255, 154, 94, 1);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .payment-modal {
+    margin: 0;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+}

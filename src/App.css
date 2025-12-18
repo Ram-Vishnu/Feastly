@@ -1,0 +1,68 @@
+ /* Root wrapper as centered glass canvas
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+} */
+
+/* Optional: glass logo wrapper if you ever bring it back */
+/* .logo {
+  height: 5.5em;
+  padding: 1.25em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  will-change: transform, filter;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
+} */
+
+/* .logo:hover {
+  filter: drop-shadow(0 0 1.4em rgba(226, 90, 36, 0.9));
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.9),
+    0 0 1.6em rgba(226, 90, 36, 1);
+} */
+
+/* Optional spin if you still want React meme energy */
+/* @keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+} */
+
+/* Base glass card utility (override Vite’s old .card) */
+/* .card {
+  /* padding: 2em;
+  border-radius: 20px;
+  background: rgba(15, 15, 25, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  color: #f7f4ff;
+} */ 
+
+/* Muted helper text, tuned for dark glass */
+/* .read-the-docs {
+  color: rgba(236, 228, 255, 0.7);
+  font-size: 0.85rem;
+}    */

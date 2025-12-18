@@ -1,0 +1,201 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Hero – glass content on vivid bg */
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+  align-items: stretch;
+  padding: 2.5rem 2rem;
+
+  background:
+    radial-gradient(circle at top left, rgba(255, 214, 107, 0.38), transparent 60%),
+    radial-gradient(circle at bottom right, rgba(226, 90, 36, 0.55), transparent 55%),
+    linear-gradient(135deg, #0a050a, #140b18);
+}
+
+/* Glass panel for left side text */
+.home-hero-text {
+  padding: 1.6rem 1.8rem;
+  border-radius: 22px;
+
+  background: rgba(15, 15, 25, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  color: #f7f4ff;
+  position: relative;
+}
+
+.home-hero-text::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 160, 120, 0.75));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.home-hero-text h1 {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.home-hero-text p {
+  color: rgba(240, 232, 255, 0.8);
+  margin-bottom: 1rem;
+}
+
+.home-hero-actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Glass search pill */
+.home-search-input {
+  flex: 1;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 0.8rem 1.1rem;
+  font-size: 0.95rem;
+  outline: none;
+
+  background: rgba(255, 255, 255, 0.16);
+  color: #fdfbff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.home-search-input::placeholder {
+  color: rgba(236, 228, 255, 0.6);
+}
+
+.home-search-input:focus {
+  border-color: rgba(226, 90, 36, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(226, 90, 36, 0.5),
+    0 0 16px rgba(226, 90, 36, 0.9);
+}
+
+.home-hero-subtext {
+  font-size: 0.85rem;
+  color: rgba(236, 228, 255, 0.8);
+}
+
+/* Right image stays bold, just soften corners */
+
+.home-hero-image {
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top left, #ffd66b 0, transparent 60%),
+    radial-gradient(circle at bottom right, #e25a24 0, transparent 55%),
+    url("https://images.pexels.com/photos/1565982/pexels-photo-1565982.jpeg")
+      center/cover no-repeat;
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Sections */
+
+.home-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+  color: #f7f4ff;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+/* Glass cards */
+
+.home-card {
+  padding: 1.2rem 1.1rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  border-radius: 20px;
+
+  background: rgba(15, 15, 25, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  color: #f7f4ff;
+}
+
+.home-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 22px 52px rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(255, 255, 255, 0.08);
+}
+
+/* Chips – glass pills */
+
+.home-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.home-chip {
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #ffe4c4;
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  transition: background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease, color 0.16s ease;
+}
+
+.home-chip:hover {
+  background: linear-gradient(135deg, #ffb47b, #ff7a4a);
+  color: #120a08;
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.85),
+    0 0 14px rgba(255, 154, 94, 0.95);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .home-hero-image {
+    min-height: 200px;
+  }
+}
